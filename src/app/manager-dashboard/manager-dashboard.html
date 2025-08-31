@@ -1,0 +1,15 @@
+<h2>Manager Dashboard</h2>
+
+<ngx-charts-bar-vertical-2d
+  [view]="view"
+  [results]="multi"
+  [scheme]="'vivid'"
+  [legend]="true"
+  [xAxis]="true"
+  [yAxis]="true"
+  [showXAxisLabel]="true"
+  [showYAxisLabel]="true"
+  [xAxisLabel]="'Trainees'"
+  [yAxisLabel]="'Score'">
+</ngx-charts-bar-vertical-2d>
+<button mat-raised-button color="primary" (click)="exportCSV()">⬇ Export CSV</button>

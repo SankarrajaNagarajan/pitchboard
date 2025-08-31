@@ -1,0 +1,14 @@
+<div style="padding:20px;">
+  <button mat-raised-button color="primary" (click)="start()">🎤 Start Session</button>
+  <button mat-raised-button color="warn" (click)="stop()" [disabled]="!isRecording">⏹ Stop Session</button>
+
+  <h3>Transcript</h3>
+  <div *ngFor="let line of transcript">{{ line }}</div>
+
+  <div *ngIf="feedback" style="margin-top:20px;">
+    <h3>Feedback</h3>
+    <p>Fluency: {{feedback.fluency}}</p>
+    <p>Clarity: {{feedback.clarity}}</p>
+    <p>Grammar: {{feedback.grammar}}</p>
+  </div>
+</div>
