@@ -18,6 +18,12 @@ export class ManagerDashboardComponent {
     this.http.get<any[]>('http://localhost:5000/api/sessions').subscribe(data => {
       this.multi = data.map(d => ({
         name: d.trainee,
+        email: d.email,
+        role: d.role,
+        startedAt: d.startedAt,
+        endedAt: d.endedAt,
+        transcriptCount: d.transcriptCount,
+        snippet: d.snippet,
         series: [
           { name: "Fluency", value: d.fluency },
           { name: "Clarity", value: d.clarity },

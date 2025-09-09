@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { AuthService } from './shared/auth.service';
 import { NgFor, NgIf } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { SocketService } from './shared/socket.service';
@@ -17,7 +18,25 @@ export class App {
   transcript: string[] = [];
   feedback: any;
 
-  constructor(private socketService: SocketService , private router: Router) {}
+  isLoggedIn = false;
+
+  constructor(private socketService: SocketService, private router: Router, private auth: AuthService) {
+    this.isLoggedIn = !!this.auth.getToken();
+  }
+
+  ngOnInit() {
+    this.isLoggedIn = !!this.auth.getToken();
+  }
+
+  onLogin() {
+    this.isLoggedIn = true;
+  }
+
+  logout() {
+    this.auth.logout();
+    this.isLoggedIn = false;
+    this.router.navigate(['/']);
+  }
 
   // start() {
   //   this.socketService.startSession();
@@ -26,7 +45,6 @@ export class App {
   // }
   
    goTo(path: string) {
-    console.log("Navigating to:", path);
     this.router.navigate([`/${path}`]);
   }
 }

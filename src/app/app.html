@@ -13,10 +13,11 @@
 </div> -->
 
 <nav style="padding:10px; background:#f0f0f0;">
-  <button (click)="goTo('')" style="margin-right:20px;"> Login</button>
-  <button (click)="goTo('register')" style="margin-right:20px;"> Register</button>
-  <button (click)="goTo('trainee')" style="margin-right:20px;"> Trainee</button>
-  <button (click)="goTo('dashboard')"> Manager Dashboard</button>
+  <button (click)="goTo('')" style="margin-right:20px;" [disabled]="isLoggedIn"> Login</button>
+  <button (click)="goTo('register')" style="margin-right:20px;" [disabled]="isLoggedIn"> Register</button>
+  <button (click)="goTo('trainee')" style="margin-right:20px;" [disabled]="isLoggedIn"> Trainee</button>
+  <button (click)="goTo('dashboard')" [disabled]="!isLoggedIn"> Manager Dashboard</button>
+  <button *ngIf="isLoggedIn" (click)="logout()" style="margin-left:20px;">Logout</button>
 </nav>
 
 <hr />
